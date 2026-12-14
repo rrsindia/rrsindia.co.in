@@ -170,7 +170,9 @@ const IMGBB_KEY = '96a92f3973c9b79d3b83aa5d19cee3d0';
 // Tickets submit straight into the RRFinEApp database (single source of truth)
 // and screenshots are hosted on our own server. PUBLIC key is a submit-only,
 // publishable token (same posture as the Web3Forms key above).
-const RRFINEAPP_API        = 'https://fin.rrsindia.co.in/api/v1';
+// Opened from a Dev or Sandbox copy (served under /site/ by that app), talk to THAT app's
+// server, so its SuperAdmin settings are what the page shows. rrsindia.co.in is never under /site/.
+const RRFINEAPP_API        = location.pathname.indexOf('/site/') === 0 ? location.origin + '/api/v1' : 'https://fin.rrsindia.co.in/api/v1';
 // Appended to every form's success message. Disabled 2026-06-30: mail now sends from
 // the authenticated domain mailbox (SPF/DKIM/DMARC pass) and lands in the inbox, so the
 // "check your spam folder" prompt is no longer needed. Kept as '' to leave call sites intact.
@@ -1175,8 +1177,13 @@ async function trkRenderOne(no, email, box) {
   // demand from the tour (it builds the tour's panel; no vanilla FAB).
   try{
     var _rw = document.createElement('script');
-    _rw.src = '/rova-widget-16.js'; _rw.async = true;
-    _rw.onload = function(){ try{ if(window.Rova) window.Rova.init({ mode:'website' }); }catch(e){} };
+    // The widget sits beside this page: at the root on rrsindia.co.in, under /site/ on Dev,
+    // under /site-preview/ on the Sandbox preview. Rova uses the same server as the page, so
+    // a copy shows that copy's clips and faces. rrsindia.co.in: unchanged.
+    var _p = location.pathname;
+    var _base = _p.indexOf('/site-preview/') === 0 ? '/site-preview/' : _p.indexOf('/site/') === 0 ? '/site/' : '/';
+    _rw.src = _base + 'rova-widget-16.js'; _rw.async = true;
+    _rw.onload = function(){ try{ if(window.Rova) window.Rova.init({ mode:'website', apiBase: RRFINEAPP_API }); }catch(e){} };
     document.head.appendChild(_rw);
   }catch(e){}
 })();
@@ -1790,4 +1797,63 @@ async function trkRenderOne(no, email, box) {
     if (!document.querySelector('.meet-rova.mr-big')) { var f = make(false); f.className += ' mr-float'; document.body.appendChild(f); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+
+// ── Calm or Classic, from SuperAdmin > Look & Feel (CR #877) ─────────────────────
+// The same switch the app follows. Calm = the app's daylight colours by the VISITOR'S
+// own clock (dawn, day, golden hour, evening, night) and the nature banner the app
+// already uses; Classic = this dark green site. The head of every page already applied
+// the look the visitor last saw (so there is no flash); this asks the server for the
+// current one, applies it, remembers it, and moves the phase on as the day goes.
+// A failed request changes nothing. Preview any look with ?look=calm|classic&phase=day
+(function(){
+  var PH = ['dawn','day','golden','evening','night'];
+  var DEF = { dawn:'05:00', day:'08:00', golden:'16:00', evening:'18:30', night:'21:00' };
+  function mins(s){ var m=/^(\d{1,2}):(\d{2})$/.exec(String(s||'')); return m ? (+m[1])*60 + (+m[2]) : null; }
+  function clean(t){
+    if (!t || typeof t !== 'object') return DEF;
+    var v = PH.map(function(p){ return mins(t[p]); }), i;
+    for (i = 0; i < 5; i++) if (v[i] === null || (i && v[i] <= v[i-1])) return DEF;
+    return t;
+  }
+  function phaseNow(look){
+    if (!look || look.daylight_enabled === false) return 'day';
+    var t = clean(look.times), d = new Date(), now = d.getHours()*60 + d.getMinutes(), ph = 'night';
+    PH.forEach(function(p){ if (now >= mins(t[p])) ph = p; });
+    return ph;
+  }
+  var q = {}; try { location.search.replace(/^\?/,'').split('&').forEach(function(kv){ var a=kv.split('='); if(a[0]) q[a[0]]=decodeURIComponent(a[1]||''); }); } catch(e){}
+  var current = null;
+  function apply(look){
+    current = look;
+    var el = document.documentElement;
+    var style = q.look === 'calm' || q.look === 'classic' ? q.look : (look && look.style === 'calm' ? 'calm' : 'classic');   // unknown = Classic, never a guess
+    if (style === 'calm') {
+      el.setAttribute('data-look','calm');
+      el.setAttribute('data-phase', PH.indexOf(q.phase) >= 0 ? q.phase : phaseNow(look));
+    } else { el.removeAttribute('data-look'); el.removeAttribute('data-phase'); }
+    // The hero banner: the nature banner in Calm, the dark one in Classic.
+    var img = document.querySelector('.hero-banner img');
+    if (img) {
+      var want = style === 'calm' ? 'banner-calm.jpg' : 'banner.jpg';
+      if (img.getAttribute('src') !== want) {
+        img.setAttribute('src', want);
+        img.setAttribute('width', style === 'calm' ? '2000' : '1600');
+        img.setAttribute('height', style === 'calm' ? '352' : '666');
+      }
+    }
+  }
+  var cached = null; try { cached = JSON.parse(localStorage.getItem('rrs_look') || 'null'); } catch(e){}
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ apply(current || cached); });
+  else apply(cached);
+  try {
+    fetch(RRFINEAPP_API + '/public/config', { headers:{ 'Accept':'application/json' } })
+      .then(function(r){ return r.json(); })
+      .then(function(c){
+        if (!c || !c.look) return;   // a server that does not send the look yet: keep what is shown
+        try { localStorage.setItem('rrs_look', JSON.stringify(c.look)); } catch(e){}
+        apply(c.look);
+      }).catch(function(){});
+  } catch(e){}
+  setInterval(function(){ if (current) apply(current); }, 5 * 60 * 1000);   // dawn becomes day while the page is open
 })();

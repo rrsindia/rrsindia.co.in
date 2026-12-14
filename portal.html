@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=78">
+<link rel="stylesheet" href="look-calm-1.css">
+<script>(function(){try{var q=location.search,m=/[?&]look=(calm|classic)/.exec(q),L=JSON.parse(localStorage.getItem('rrs_look')||'null'),s=m?m[1]:(L&&L.style==='calm'?'calm':'');if(s!=='calm')return;var p=/[?&]phase=(dawn|day|golden|evening|night)/.exec(q),ph='day';if(p)ph=p[1];else if(L&&L.daylight_enabled!==false){var t=L.times||{},D={dawn:'05:00',day:'08:00',golden:'16:00',evening:'18:30',night:'21:00'},n=new Date(),now=n.getHours()*60+n.getMinutes();ph='night';['dawn','day','golden','evening','night'].forEach(function(k){var v=/^(\d{1,2}):(\d{2})$/.exec(t[k]||D[k]);if(v&&now>=v[1]*60+(+v[2]))ph=k;});}var d=document.documentElement;d.setAttribute('data-look','calm');d.setAttribute('data-phase',ph);}catch(e){}})();</script>
 <style>
 .pt-tabs{display:flex;gap:4px;margin-bottom:18px;border-bottom:2px solid rgba(255,255,255,.12);padding-bottom:0}
 .pt-tab{padding:9px 18px;font-size:.9rem;font-weight:600;cursor:pointer;border:none;background:none;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s}
@@ -304,7 +306,7 @@ function ptMsgCard(m){
 function toggleMenu(){ const n=document.getElementById('navLinks'); if(n) n.classList.toggle('open'); }
 if(ptToken){ ptShowPortal(); }
 </script>
-<script src="main-120.min.js"></script>
+<script src="main-121.min.js"></script>
 <script src="update-check.js" defer></script>
 </body>
 </html>

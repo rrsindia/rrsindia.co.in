@@ -1,0 +1,74 @@
+/* CR #877: the website follows SuperAdmin > Look & Feel (Calm or Classic), like the app.
+   EVERY rule here is scoped to html[data-look="calm"]. With no attribute (Classic, the
+   look not yet read, or the server unreachable) this file changes nothing and the site
+   stays the dark green it has always been.
+   Calm = the app's Sunrise daylight colours (web/src/utils/palettes.js, SUNRISE), one set
+   per phase, chosen by the VISITOR'S own clock: dawn, day, golden, evening, night.
+   Night is a soft, low-glare LIGHT look, never black, exactly as in the app. */
+
+html[data-look="calm"]{
+  --pg:#f6fbf3; --surf:#ffffff; --surf2:#f8fbf6; --tint:#e3f2dc;
+  --g1:#1d4a1f; --g2:#24602a; --g3:#2e7d32; --g4:#2e7d32; --g5:#3a9a3e;
+  --dark:#f8fbf6; --darker:#f6fbf3; --white:#142414; --muted:#56705a;
+  --card-bg:rgba(255,255,255,0.86); --border:#cfe6c6; --shadow:0 8px 30px rgba(20,50,20,0.10);
+}
+html[data-look="calm"][data-phase="dawn"]{
+  --pg:#fff8ea; --surf:#fffdf8; --surf2:#fdf3e1; --tint:#fbe9c4;
+  --g1:#2f4a1c; --g2:#3b5a22; --g3:#4f7a22; --g4:#4f7a22; --g5:#5f8f26;
+  --dark:#fdf3e1; --darker:#fff8ea; --white:#1f2a12; --muted:#5c6440;
+  --card-bg:rgba(255,253,248,0.88); --border:#f0dcb0;
+}
+html[data-look="calm"][data-phase="golden"]{
+  --pg:#fff6e4; --surf:#fffcf5; --surf2:#fbf1dd; --tint:#f9e4b8;
+  --g1:#2e4a17; --g2:#3a5c1c; --g3:#4b7a1f; --g4:#4b7a1f; --g5:#5b8f22;
+  --dark:#fbf1dd; --darker:#fff6e4; --white:#2a2410; --muted:#6d6440;
+  --card-bg:rgba(255,252,245,0.88); --border:#efd7a5;
+}
+html[data-look="calm"][data-phase="evening"]{
+  --pg:#faf0e4; --surf:#fdf9f4; --surf2:#f6eadb; --tint:#f2dcc2;
+  --g1:#3b2f1a; --g2:#4a3c22; --g3:#6b5a22; --g4:#6b5a22; --g5:#7a6a24;
+  --dark:#f6eadb; --darker:#faf0e4; --white:#2b1f14; --muted:#6e5844;
+  --card-bg:rgba(253,249,244,0.88); --border:#e8d2b8;
+}
+html[data-look="calm"][data-phase="night"]{
+  --pg:#e9ebe6; --surf:#f8f8f5; --surf2:#eef0eb; --tint:#dde5dc;
+  --g1:#1e2a22; --g2:#26352b; --g3:#3a5a44; --g4:#3a5a44; --g5:#4a7356;
+  --dark:#eef0eb; --darker:#e9ebe6; --white:#1e2420; --muted:#59635c;
+  --card-bg:rgba(248,248,245,0.9); --border:#cbd3ca;
+}
+
+/* A gentle change, not a flash, when the look is applied or the phase moves on. */
+html[data-look="calm"] body{background:var(--pg);transition:background-color .6s ease,color .6s ease}
+
+/* Surfaces that were written as fixed dark colours rather than variables. */
+html[data-look="calm"] nav,
+html[data-look="calm"] footer,
+html[data-look="calm"] .wa-tooltip{background:var(--surf);box-shadow:0 1px 0 var(--border)}
+html[data-look="calm"] nav{background:color-mix(in srgb,var(--surf) 92%,transparent)}
+html[data-look="calm"] .nav-dd-menu{background:var(--surf);box-shadow:0 16px 40px rgba(20,50,20,.14)}
+@media (max-width:900px){html[data-look="calm"] .nav-links{background:var(--surf)}}
+html[data-look="calm"] .promo-bar{background:linear-gradient(90deg,var(--surf),var(--tint));box-shadow:0 -6px 24px rgba(20,50,20,.10)}
+html[data-look="calm"] .promo-x{background:rgba(0,0,0,.05)}
+html[data-look="calm"] .promo-x:hover{background:rgba(0,0,0,.10)}
+html[data-look="calm"] .form-group input,
+html[data-look="calm"] .form-group select,
+html[data-look="calm"] .form-group textarea,
+html[data-look="calm"] .ai-chat-input input{background:var(--surf);border-color:var(--border)}
+html[data-look="calm"] .compare-table th{background:var(--tint)}
+html[data-look="calm"] .finapp-hero,
+html[data-look="calm"] .price-card.featured,
+html[data-look="calm"] .coaching-hero,
+html[data-look="calm"] .maths-banner{background:linear-gradient(135deg,var(--surf),var(--tint))}
+html[data-look="calm"] .card:hover,
+html[data-look="calm"] .price-card:hover{box-shadow:0 18px 44px rgba(20,50,20,.14)}
+html[data-look="calm"] .rt-prog{color:var(--muted)}
+html[data-look="calm"] .ai-chat{background:var(--surf)}
+
+/* The nature banner (the one the app already uses) sits on the page colour, not black. */
+html[data-look="calm"] .hero-banner{background:var(--pg)}
+
+/* Inline colours written for the dark site. */
+html[data-look="calm"] [data-rrs="home_announcement"]{color:var(--white)!important}
+
+/* In Calm the dark banner never shows, not even for the instant before it is replaced. */
+html[data-look="calm"] .hero-banner img[src="banner.jpg"]{visibility:hidden}

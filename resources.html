@@ -10,6 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <link rel="stylesheet" href="style.css?v=78">
+<link rel="stylesheet" href="look-calm-1.css">
+<script>(function(){try{var q=location.search,m=/[?&]look=(calm|classic)/.exec(q),L=JSON.parse(localStorage.getItem('rrs_look')||'null'),s=m?m[1]:(L&&L.style==='calm'?'calm':'');if(s!=='calm')return;var p=/[?&]phase=(dawn|day|golden|evening|night)/.exec(q),ph='day';if(p)ph=p[1];else if(L&&L.daylight_enabled!==false){var t=L.times||{},D={dawn:'05:00',day:'08:00',golden:'16:00',evening:'18:30',night:'21:00'},n=new Date(),now=n.getHours()*60+n.getMinutes();ph='night';['dawn','day','golden','evening','night'].forEach(function(k){var v=/^(\d{1,2}):(\d{2})$/.exec(t[k]||D[k]);if(v&&now>=v[1]*60+(+v[2]))ph=k;});}var d=document.documentElement;d.setAttribute('data-look','calm');d.setAttribute('data-phase',ph);}catch(e){}})();</script>
 <link rel="canonical" href="https://rrsindia.co.in/resources.html">
 </head>
 <body>
@@ -86,7 +88,7 @@
   </div>
 </div>
 
-<script src="main-120.min.js"></script>
+<script src="main-121.min.js"></script>
 <script src="update-check.js" defer></script>
 </body>
 </html>
