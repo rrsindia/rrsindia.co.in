@@ -1,0 +1,61 @@
+/* CR #909 (15-12-2026): every text readable in the Calm look and in Classic.
+   A sweep opened every page in Chrome in Calm (dawn, day, golden, evening, night) and Classic and
+   measured each text against the pixels behind it. These rules fix what it found: boxes that kept a
+   fixed dark background while the Calm look turned their text dark, and links left in the browser's
+   default blue. Calm rules are scoped to html[data-look="calm"]; remove this file's <link> to undo. */
+
+/* ---- Both looks ---- */
+
+/* Links inside running text and the footer legal row: brand green, not the browser's default blue
+   (2.1:1 on the dark Classic footer). Links that set their own class or style keep it. */
+p a:not([class]):not([style]),
+li a:not([class]):not([style]),
+td a:not([class]):not([style]),
+.od-mini a:not([class]):not([style]),
+.pt-empty a:not([class]):not([style]) { color: var(--g4); text-decoration: underline; text-underline-offset: 2px; }
+
+/* "Open Resources" on the RRFinEApp page: a real button (it was default blue on dark green). */
+a.cta-btn { display: inline-block; background: #2e7d32; color: #fff !important; padding: 10px 20px;
+  border-radius: 8px; font-weight: 600; text-decoration: none; }
+a.cta-btn:hover { background: #3a9a3e; }
+
+/* ---- Calm look ---- */
+
+/* About: the "Our Journey" box was dark green with dark text (1.0 to 2.5). */
+html[data-look="calm"] .about-visual { background: linear-gradient(135deg, var(--tint), var(--surf2)); }
+
+/* Vision: a light veil over the founder banner instead of the dark one, so the heading reads. */
+html[data-look="calm"] #v-hero::before { background: color-mix(in srgb, var(--pg) 84%, transparent) !important; }
+
+/* Comparison tables: header row light (1.1 on the dark header). */
+html[data-look="calm"] .compare-table th { background: var(--tint); color: var(--g1); }
+
+/* Translucent dark boxes: pricing call-out, coaching "Enrol" box, featured price card, coaching banners. */
+html[data-look="calm"] [style*="rgba(10,61,31,0.6)"],
+html[data-look="calm"] .finapp-hero,
+html[data-look="calm"] .coaching-hero,
+html[data-look="calm"] .maths-banner,
+html[data-look="calm"] .price-card.featured { background: linear-gradient(135deg, var(--tint), var(--surf2)) !important; }
+
+/* Solid dark call-out boxes keep their dark green; their text is made light (it was 1.1). */
+html[data-look="calm"] [style*="#0b3d24"] :is(h2, h3, h4, strong) { color: #ffffff !important; }
+html[data-look="calm"] [style*="#0b3d24"] :is(p, li) { color: #d1fae5 !important; }
+
+/* Testimonial stars: darker amber on the light page (1.6). */
+html[data-look="calm"] .testi-stars,
+html[data-look="calm"] [style*="color:#fbbf24"] { color: #b45309 !important; }
+
+/* Second pass (same sweep, after the first fixes). */
+/* Local vs Cloud comparison header row (its own table style, 1.1). */
+html[data-look="calm"] table.cmp thead th { background: var(--tint); color: var(--g1); }
+/* Pricing fallback box on the RRFinEApp page (a slightly darker translucent box than above). */
+html[data-look="calm"] [style*="rgba(10,61,31,0.7)"] { background: linear-gradient(135deg, var(--tint), var(--surf2)) !important; }
+/* Green badges and buttons with very dark text: white text in Calm (the evening green is darker). */
+html[data-look="calm"] [style*="color:#04210f"],
+html[data-look="calm"] [style*="color:#04130a"] { color: #ffffff !important; }
+/* Red crosses in comparison tables: a deeper red on the light page (2.3 to 2.6). */
+html[data-look="calm"] .compare-table .cross { color: #b91c1c; }
+/* Plain links inside page sections that are not inside a paragraph (Classic, 2.1). */
+.section a:not([class]):not([style]) { color: var(--g4); text-decoration: underline; text-underline-offset: 2px; }
+/* Error messages written in light red (#f87171): a deeper red on the light page (2.6). */
+html[data-look="calm"] [style*="color:#f87171"] { color: #b91c1c !important; }
